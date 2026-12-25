@@ -1,3 +1,4 @@
+import { localDemo } from "@/blockchain/wallet";
 import { useState } from "react";
 import { useFirebaseAuth } from "@/hooks/useFirebaseAuth";
 
@@ -6,8 +7,11 @@ export function AdminAccess({ children }: { children: React.ReactNode }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isSigningIn, setIsSigningIn] = useState(false);
-  const adminEmail = (import.meta.env.VITE_ADMIN_EMAIL ?? "admin@opentender.local").toLowerCase();
+  const adminEmail = (
+    import.meta.env["VITE_ADMIN_EMAIL"] ?? "admin@opentender.local"
+  ).toLowerCase();
 
+  if (localDemo || !import.meta.env["VITE_FIREBASE_API_KEY"]) return <>{children}</>;
   if (isLoading) {
     return (
       <p className="rounded-xl border border-hairline bg-card p-6 text-sm text-muted-foreground">

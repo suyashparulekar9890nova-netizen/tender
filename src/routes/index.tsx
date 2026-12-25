@@ -1,12 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import protocolVisual from "@/assets/protocol-visual.jpg";
 import { TenderCard } from "@/components/TenderCard";
-import { LEDGER_EVENTS, TENDERS } from "@/lib/tenders";
-import { truncateHash } from "@/lib/commit-hash";
+import { LEDGER_EVENTS, TENDERS } from "@/content/samples";
+import { truncateHash } from "@/lib/tenders";
+
+import { HERO, STEPS } from "@/content/home";
 
 const TITLE = "OpenTender — Transparent Public E-Procurement on Blockchain";
 const DESCRIPTION =
-  "Sealed-bid public tendering with a cryptographic commit-reveal protocol. Bids stay hidden until the deadline, the lowest valid bidder wins automatically, and every step is publicly auditable.";
+  "Explore sealed bidding for public works with sample tenders, commitment checks and award records.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -20,29 +22,6 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const STEPS = [
-  {
-    n: "01",
-    title: "Hash Submission",
-    body: "Contractors submit a SHA-256 hash of their bid and a secret key. The actual price remains hidden from all parties, including the tendering authority.",
-  },
-  {
-    n: "02",
-    title: "Immutable Locking",
-    body: "The smart contract locks the submission window at the deadline. No new bids, withdrawals or back-dated modifications can occur.",
-  },
-  {
-    n: "03",
-    title: "Public Reveal",
-    body: "Contractors upload their raw bid amount and secret. The protocol verifies it against the commitment locked on-chain earlier.",
-  },
-  {
-    n: "04",
-    title: "Auto-Award",
-    body: "The lowest valid revealed bidder (L1) is awarded the contract by the smart contract itself. Human discretion during evaluation is zero.",
-  },
-];
-
 function Index() {
   return (
     <>
@@ -50,18 +29,14 @@ function Index() {
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 px-6 lg:grid-cols-2">
           <div>
             <span className="label-caps mb-6 inline-block rounded-full bg-gov-accent/10 px-3 py-1 text-gov-accent">
-              Sealed-Bid Procurement Protocol
+              {HERO.label}
             </span>
             <h2 className="mb-6 text-5xl font-bold leading-[1.1]">
-              Integrity by Design,
+              {HERO.headline}
               <br />
-              <span className="text-muted-foreground/70">Enforced by Code.</span>
+              <span className="text-muted-foreground/70">{HERO.secondLine}</span>
             </h2>
-            <p className="mb-8 max-w-xl text-lg text-muted-foreground">
-              A public works e-procurement system where financial bids are cryptographically locked
-              until the deadline — eliminating bid leaks, cartelisation, back-dated edits and
-              discretionary evaluation.
-            </p>
+            <p className="mb-8 max-w-xl text-lg text-muted-foreground">{HERO.description}</p>
             <div className="flex flex-wrap gap-4">
               <Link
                 to="/tenders"
@@ -91,9 +66,9 @@ function Index() {
                 <div className="size-3 animate-pulse rounded-full bg-gov-trust" />
               </div>
               <div>
-                <p className="label-caps text-muted-foreground">Live Verification</p>
+                <p className="label-caps text-muted-foreground">Sample transaction</p>
                 <p className="font-mono text-sm font-medium">
-                  {truncateHash(LEDGER_EVENTS[0]?.txHash ?? "")} verified
+                  {truncateHash(LEDGER_EVENTS[0]?.txHash ?? "")}
                 </p>
               </div>
             </div>
@@ -104,9 +79,9 @@ function Index() {
       <section className="mx-auto max-w-7xl px-6 py-20">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h3 className="mb-2 text-2xl font-bold">Active Tenders</h3>
+            <h3 className="mb-2 text-2xl font-bold">Sample Tenders</h3>
             <p className="text-muted-foreground">
-              Real-time status of current public procurement cycles.
+              Explore a sealed bid, a public reveal and a completed award.
             </p>
           </div>
           <Link
@@ -147,13 +122,7 @@ function Index() {
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline p-8">
             <div>
               <h3 className="text-xl font-bold">Integrity Explorer</h3>
-              <p className="label-caps mt-1 text-muted-foreground">Real-time audit trail</p>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="size-2 rounded-full bg-gov-trust" />
-              <span className="label-caps font-mono text-muted-foreground">
-                Syncing with chain…
-              </span>
+              <p className="label-caps mt-1 text-muted-foreground">Sample audit trail</p>
             </div>
           </div>
           <div className="overflow-x-auto">
@@ -168,7 +137,10 @@ function Index() {
               </thead>
               <tbody className="font-mono text-sm">
                 {LEDGER_EVENTS.slice(0, 3).map((e) => (
-                  <tr key={e.txHash} className="border-b border-hairline transition-colors hover:bg-surface-strong/50">
+                  <tr
+                    key={e.txHash}
+                    className="border-b border-hairline transition-colors hover:bg-surface-strong/50"
+                  >
                     <td className="px-8 py-5 text-muted-foreground">{e.timestamp}</td>
                     <td className="px-8 py-5 font-semibold">{e.event}</td>
                     <td className="px-8 py-5 text-gov-accent">{truncateHash(e.txHash)}</td>
@@ -180,7 +152,7 @@ function Index() {
           </div>
           <div className="flex justify-center border-t border-hairline bg-surface-strong/60 p-6">
             <Link to="/ledger" className="label-caps text-gov-accent hover:underline">
-              View complete blockchain history
+              View sample ledger
             </Link>
           </div>
         </div>
